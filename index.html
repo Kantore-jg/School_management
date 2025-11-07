@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container" id="auth-container">
+        <div class="auth-form">
+            <h2>Connexion</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="user-type">Je suis :</label>
+                    <select id="user-type" class="form-control" required>
+                        <option value="">Sélectionnez un rôle</option>
+                        <option value="admin">Administrateur</option>
+                        <option value="teacher">Enseignant</option>
+                        <option value="student">Élève</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-id">ID Utilisateur :</label>
+                    <input type="text" id="user-id" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe :</label>
+                    <input type="password" id="password" class="form-control">
+                    <small style="color: #666;">Requis uniquement pour l'administrateur</small>
+                </div>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="dashboard hidden">
+        <nav class="sidebar">
+            <h2>Administration</h2>
+            <ul>
+                <li><a href="#" data-section="dashboard">Tableau de bord</a></li>
+                <li><a href="#" data-section="students">Gérer les élèves</a></li>
+                <li><a href="#" data-section="teachers">Gérer les enseignants</a></li>
+                <li><a href="#" data-section="classes">Gérer les classes</a></li>
+                <li><a href="#" data-section="payments">Suivi des paiements</a></li>
+                <li><a href="#" id="logout">Déconnexion</a></li>
+            </ul>
+        </nav>
+        <main class="content">
+            <header>
+                <h1>Tableau de bord administrateur</h1>
+                <div class="user-info">
+                    <span id="admin-name">Admin</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+            <div id="admin-content">
+                <!-- Le contenu sera chargé dynamiquement ici -->
+            </div>
+        </main>
+    </div>
+
+    <div id="teacher-dashboard" class="dashboard hidden">
+        <nav class="sidebar">
+            <h2>Espace Enseignant</h2>
+            <ul>
+                <li><a href="#" data-section="teacher-dashboard">Tableau de bord</a></li>
+                <li><a href="#" data-section="my-classes">Mes classes</a></li>
+                <li><a href="#" data-section="course-completion">Faire cours</a></li>
+                <li><a href="#" id="teacher-logout">Déconnexion</a></li>
+            </ul>
+        </nav>
+        <main class="content">
+            <header>
+                <h1>Tableau de bord enseignant</h1>
+                <div class="user-info">
+                    <span id="teacher-name">Enseignant</span>
+                    <i class="fas fa-user-tie"></i>
+                </div>
+            </header>
+            <div id="teacher-content">
+                <!-- Le contenu sera chargé dynamiquement ici -->
+            </div>
+        </main>
+    </div>
+
+    <div id="student-dashboard" class="dashboard hidden">
+        <nav class="sidebar">
+            <h2>Espace Élève</h2>
+            <ul>
+                <li><a href="#" data-section="student-dashboard">Tableau de bord</a></li>
+                <li><a href="#" data-section="my-class">Ma classe</a></li>
+                <li><a href="#" data-section="payments">Mes paiements</a></li>
+                <li><a href="#" id="student-logout">Déconnexion</a></li>
+            </ul>
+        </nav>
+        <main class="content">
+            <header>
+                <h1>Tableau de bord élève</h1>
+                <div class="user-info">
+                    <span id="student-name">Élève</span>
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+            </header>
+            <div id="student-content">
+                <!-- Le contenu sera chargé dynamiquement ici -->
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/teacher.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
